@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KINO TAJ PRO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome">
+      <span class="brand-icon">▶</span>
+      <span>KINO <b>TAJ</b> PRO</span>
+    </a>
+
+    <nav class="top-actions">
+      <button class="nav-btn active" id="homeTab">KINO TAJ PRO</button>
+      <button class="nav-btn ai-nav" id="aiTab">✦ KINO AI PRO</button>
+      <button class="icon-btn" id="themeBtn" title="Иваз кардани мавзӯъ">☼</button>
+      <button class="admin-btn" id="adminBtn">♙ Админ</button>
+    </nav>
+  </header>
+
+  <main id="homePage" class="page">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">ТАМОШОИ ФИЛМҲО</span>
+        <h1>Ҷаҳони кино<br><span>дар як ҷо</span></h1>
+        <p>Филмҳои дӯстдоштаатро илова кун, нигоҳ дор ва тамошо намо.</p>
+        <button class="primary-btn" id="browseBtn">Тамошои китобхона ↓</button>
+      </div>
+      <div class="hero-decoration">KINO<br><span>TAJ</span></div>
+    </section>
+
+    <section class="player-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ПЛЕЕР</span>
+          <h2 id="playerTitle">Ҳоло филм интихоб нашудааст</h2>
+        </div>
+        <span class="live-label">● PLAYER</span>
+      </div>
+
+      <div class="video-frame">
+        <video id="videoPlayer" controls playsinline preload="metadata"></video>
+        <div class="empty-player" id="emptyPlayer">
+          <div class="play-symbol">▶</div>
+          <p>Аз китобхона филм интихоб кун</p>
+        </div>
+      </div>
+
+      <div class="player-tools">
+        <button class="small-btn" id="back10">↶ 10 сония</button>
+        <button class="small-btn" id="forward10">10 сония ↷</button>
+        <button class="small-btn" id="stopBtn">■ Ист</button>
+        <label class="volume-control">Овоз <input type="range" id="volumeRange" min="0" max="1" step="0.05" value="1"></label>
+        <label>Суръат
+          <select id="speedSelect">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </label>
+        <button class="small-btn" id="fullscreenBtn">⛶ Пурра</button>
+        <button class="small-btn" id="pipBtn">▣ PiP</button>
+        <button class="small-btn" id="repeatBtn">↻ Такрор: Хомӯш</button>
+      </div>
+    </section>
+
+    <section class="library-section" id="librarySection">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">КИТОБХОНАИ ШАХСӢ</span>
+          <h2>Филмҳои ман</h2>
+        </div>
+        <button class="primary-btn admin-only" id="addMovieBtn">＋ Иловаи филм</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><span>Ҳамаи филмҳо</span><b id="movieCount">0</b></div>
+        <div class="stat-card"><span>Дӯстдошта</span><b id="favoriteCount">0</b></div>
+        <div class="stat-card"><span>Боргирифта</span><b id="downloadCount">0</b></div>
+      </div>
+
+      <div class="filters">
+        <input id="librarySearch" type="search" placeholder="🔎 Ҷустуҷӯи филм...">
+        <select id="sortMovies">
+          <option value="new">Навтарин</option>
+          <option value="old">Қадимтарин</option>
+          <option value="az">Ном: A-Z</option>
+          <option value="za">Ном: Z-A</option>
+          <option value="large">Андозаи калон</option>
+        </select>
+        <select id="typeFilter">
+          <option value="all">Ҳамаи форматҳо</option>
+          <option value="mp4">MP4</option>
+          <option value="mkv">MKV</option>
+          <option value="webm">WEBM</option>
+          <option value="other">Дигар</option>
+        </select>
+        <button class="filter-btn selected" id="allFilter">Ҳама</button>
+        <button class="filter-btn" id="favFilter">♥ Дӯстдошта</button>
+        <button class="filter-btn" id="historyFilter">◷ Таърих</button>
+      </div>
+
+      <div class="movie-grid" id="movieGrid">
+        <div class="empty-state">Ҳоло филм нест. Админ метавонад филм илова кунад.</div>
+      </div>
+    </section>
+
+    <section class="admin-panel admin-only" id="adminPanel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ИДОРАКУНӢ</span>
+          <h2>Панели админ</h2>
+        </div>
+        <span class="admin-status">● Админ фаъол</span>
+      </div>
+      <div class="admin-actions">
+        <button class="secondary-btn" id="changePasswordBtn">Иваз кардани парол</button>
+        <button class="secondary-btn" id="backupBtn">Нусхаи эҳтиётӣ</button>
+        <button class="secondary-btn" id="importBackupBtn">Барқарор кардани нусха</button>
+        <button class="secondary-btn danger" id="logoutBtn">Баромадан аз админ</button>
+        <input type="file" id="backupInput" accept=".json" hidden>
+      </div>
+    </section>
+  </main>
+
+  <main id="aiPage" class="page hidden">
+    <section class="ai-hero">
+      <span class="eyebrow">ИНТЕРНЕТ АРХИВ</span>
+      <h1>KINO <span>AI PRO</span></h1>
+      <p>Каталоги филмҳоро ҷустуҷӯ кун. Филми иҷозатдодашударо интихоб карда, ба китобхонаи худ илова намо.</p>
+      <div class="ai-notice">🔒 Ин бахш танҳо барои админ аст.</div>
+    </section>
+
+    <section id="adminLogin" class="login-card">
+      <div class="login-icon">♙</div>
+      <h2>Воридшавии админ</h2>
+      <p>Барои истифодаи KINO AI PRO пароли админро ворид кун.</p>
+      <form id="loginForm">
+        <input id="adminPassword" type="password" placeholder="Пароли админ" required>
+        <button class="primary-btn" type="submit">Ворид шудан →</button>
+      </form>
+      <p class="login-error" id="loginError"></p>
+    </section>
+
+    <section id="aiDashboard" class="hidden">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ҶУСТУҶӮИ ФИЛМҲО</span>
+          <h2>Internet Archive</h2>
+        </div>
+        <button class="secondary-btn" id="aiLogoutBtn">Баромадан</button>
+      </div>
+
+      <form id="archiveSearchForm" class="archive-search">
+        <input id="archiveQuery" type="search" placeholder="Номи филмро навис..." required>
+        <button class="primary-btn" type="submit">⌕ Ҷустуҷӯ</button>
+      </form>
+
+      <div class="archive-info" id="archiveInfo">
+        Номи филмро навис ва тугмаи ҷустуҷӯро пахш кун.
+      </div>
+      <div class="archive-grid" id="archiveResults"></div>
+      <div class="pagination">
+        <button class="secondary-btn" id="archivePrev" disabled>← Пешина</button>
+        <span id="archivePage">Саҳифаи 1</span>
+        <button class="secondary-btn" id="archiveNext" disabled>Баъдӣ →</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="loginModal">
+    <div class="modal-card">
+      <button class="modal-close" data-close="loginModal">×</button>
+      <h2>Воридшавии админ</h2>
+      <p>Пароли админро ворид кун.</p>
+      <form id="homeLoginForm">
+        <input type="password" id="homeAdminPassword" placeholder="Парол" required>
+        <button class="primary-btn" type="submit">Ворид шудан</button>
+      </form>
+      <p class="login-error" id="homeLoginError"></p>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="filesModal">
+    <div class="modal-card wide-modal">
+      <button class="modal-close" data-close="filesModal">×</button>
+      <h2 id="filesModalTitle">Файлҳои филм</h2>
+      <p id="filesModalInfo"></p>
+      <div id="archiveFilesList"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="passwordModal">
+    <div class="modal-card">
+      <button class="modal-close" data-close="passwordModal">×</button>
+      <h2>Иваз кардани парол</h2>
+      <form id="passwordForm">
+        <input id="oldPassword" type="password" placeholder="Пароли ҳозира" required>
+        <input id="newPassword" type="password" placeholder="Пароли нав (камаш 5 рамз)" minlength="5" required>
+        <input id="confirmPassword" type="password" placeholder="Такрори пароли нав" required>
+        <button class="primary-btn" type="submit">Нигоҳ доштан</button>
+      </form>
+    </div>
+  </div>
+
+  <input type="file" id="localFiles" accept="video/*,.mkv,.avi,.mov" multiple hidden>
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <p>© 2026 KINO TAJ PRO · Тамошои филмҳо</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
